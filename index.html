@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FACEBOOK SELLING</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+        :root {
+            --bg-gradient: linear-gradient(160deg, #11cb6a 0%, #2575fc 100%);
+            --card-bg-dark: rgba(255, 255, 255, 0.1);
+            --card-bg-light: #ffffff;
+            --input-bg: rgba(255, 255, 255, 0.15);
+            --button-bg: #ffffff;
+            --primary-purple: #6a0dad;
+            --danger-red: #dc3545;
+            --text-light: #f0f0f0;
+            --text-dark: #333333;
+            --button-text-color: #4a4a4a;
+            --link-color: #d1d1d1;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: var(--bg-gradient); color: var(--text-light); min-height: 100vh; overflow-x: hidden; }
+
+        .auth-wrapper { display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+        .page-container { display: none; padding-bottom: 80px; }
+        .main-content { padding: 20px; }
+        .card { background: var(--card-bg-light); color: var(--text-dark); padding: 20px; border-radius: 15px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        
+        /* --- Auth Page Styles --- */
+        .form-container { width: 100%; max-width: 380px; padding: 40px; background: var(--card-bg-dark); border-radius: 20px; backdrop-filter: blur(10px); text-align: center; }
+        .form-container img { width: 100px; height: 100px; border-radius: 50%; margin-bottom: 20px; }
+        .form-container h2 { margin-bottom: 30px; font-weight: 600; }
+        .input-group { margin-bottom: 20px; }
+        .input-group input { width: 100%; padding: 14px 18px; background: var(--input-bg); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 12px; color: var(--text-light); font-size: 1rem; outline: none; }
+        .submit-btn { width: 100%; padding: 14px; background: var(--button-bg); border: none; border-radius: 12px; color: var(--button-text-color); font-size: 1.1rem; font-weight: 600; cursor: pointer; }
+        .switch-form-text { margin-top: 25px; font-size: 0.9rem; }
+        .switch-form-text a { color: var(--link-color); font-weight: 500; cursor: pointer; text-decoration: underline; }
+
+        /* --- Navigations --- */
+        .top-nav { display: flex; justify-content: space-between; align-items: center; padding: 15px; background: rgba(0,0,0,0.2); }
+        .top-nav .title { font-size: 1.2rem; font-weight: 600; }
+        .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: rgba(0,0,0,0.3); backdrop-filter: blur(10px); display: flex; justify-content: space-around; padding: 10px 0; z-index: 100; border-top: 1px solid rgba(255,255,255,0.2); }
+        .nav-item { display: flex; flex-direction: column; align-items: center; color: var(--text-light); text-decoration: none; font-size: 0.8rem; cursor: pointer; }
+        .nav-item i { font-size: 1.5rem; margin-bottom: 5px; }
+        
+        /* --- Dashboard Page --- */
+        .activation-card { text-align: center; }
+        .activate-btn { background: var(--primary-purple); color: white; border: none; padding: 12px 30px; border-radius: 10px; font-size: 1rem; cursor: pointer; margin-bottom: 15px; }
+        .payment-methods { display: none; justify-content: center; gap: 10px; }
+        .payment-btn { padding: 8px 20px; border-radius: 8px; border: none; cursor: pointer; font-weight: 500; }
+        .bkash { background-color: #e2136e; color: white; }
+        .nagad { background-color: #f58220; color: white; }
+        .rocket { background-color: #8a2be2; color: white; }
+        .project-card { display: flex; justify-content: center; align-items: center; background: var(--primary-purple); color: white; padding: 40px 20px; border-radius: 20px; font-size: 1.8rem; font-weight: 600; cursor: pointer; }
+        .project-card.disabled { background: #5a5a5a; cursor: not-allowed; opacity: 0.7; }
+
+        /* --- Facebook Sell Page --- */
+        .sell-form-container { padding: 15px; max-width: 500px; margin: 0 auto; }
+        .sell-form-header { text-align: center; color: white; font-size: 1.5rem; font-weight: bold; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .info-box { background: rgba(255, 255, 255, 0.9); color: #333; padding: 12px; border-radius: 10px; margin-bottom: 15px; text-align: center; }
+        .info-box .label { font-size: 0.9rem; margin-bottom: 5px; color: #555; }
+        .info-box .value-container { display: flex; justify-content: space-between; align-items: center; background: #e9ecef; padding: 8px 12px; border-radius: 8px; }
+        .info-box .value { font-weight: bold; font-size: 1.1rem; color: var(--primary-purple); }
+        .info-box .copy-btn-small { background: #007bff; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; }
+        .info-box .price-value { font-weight: bold; font-size: 1.2rem; color: #28a745; }
+        .sell-input-group { position: relative; margin-bottom: 20px; }
+        .sell-input-group input { width: 100%; background: white; border: 1px solid #ddd; border-radius: 8px; padding: 15px 15px 15px 45px; font-size: 1rem; color: #333; }
+        .sell-input-group .input-icon { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #888; }
+        .sell-submit-btn { width: 100%; padding: 15px; background: #28a745; color: white; border: none; border-radius: 8px; font-size: 1.2rem; font-weight: bold; cursor: pointer; }
+        .sell-history-btn { display: block; width: 100%; text-align: center; margin-top: 15px; background: #007bff; color: white; padding: 10px; border-radius: 8px; text-decoration: none; }
+
+        /* --- Support Page Styles --- */
+        .support-card { text-align: center; padding: 25px 20px; }
+        .support-card .support-icon { font-size: 3.5rem; color: #2AABEE; margin-bottom: 15px; }
+        .support-card h4 { font-size: 1.3rem; margin-bottom: 20px; color: #333; }
+        .support-card .support-btn { display: inline-block; text-decoration: none; background: #0088cc; color: white; padding: 12px 40px; border-radius: 8px; font-weight: 500; font-size: 1.1rem; transition: background 0.3s; }
+        .support-card .support-btn:hover { background: #0077b5; }
+        
+        /* --- Refer Page --- */
+        .refer-link-card input { width: 100%; border: 1px dashed var(--primary-purple); padding: 12px; border-radius: 8px; text-align: center; font-size: 1rem; margin-bottom: 10px; background: #f4f4f4; }
+        .refer-link-card button { width: 100%; background: var(--primary-purple); color: white; padding: 10px; border: none; border-radius: 8px; cursor: pointer; }
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; text-align: center; }
+        .stat-item h4 { font-size: 1.8rem; color: var(--primary-purple); }
+        
+        /* --- Profile Page --- */
+        .profile-info-card { text-align: center; }
+        .profile-info-card .user-icon { font-size: 4rem; color: var(--primary-purple); margin-bottom: 10px; }
+        .profile-info-card h3 { font-size: 1.5rem; margin-bottom: 5px; }
+        .profile-info-card p { color: #555; margin-bottom: 15px; }
+        .profile-info-card .balance { font-size: 2rem; font-weight: 600; color: #1e90ff; }
+        .profile-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+        .action-btn { width: 100%; padding: 12px; border: none; border-radius: 8px; font-size: 1rem; font-weight: 500; cursor: pointer; }
+        .withdraw-btn { background: #28a745; color: white; }
+        .history-btn { background: #ffc107; color: var(--text-dark); }
+        .logout-btn { width: 100%; background: var(--danger-red); color: white; padding: 12px; border: none; border-radius: 8px; font-size: 1rem; font-weight: 500; cursor: pointer; }
+        
+        .history-item { border-bottom: 1px solid #eee; padding: 10px 0; display: flex; justify-content: space-between; align-items: center; }
+        .history-item:last-child { border-bottom: none; }
+        .status-pending { color: #ffc107; }
+        .status-approved, .status-accept { color: #28a745; font-weight: bold;}
+        .status-rejected, .status-not-accept { color: var(--danger-red); font-weight: bold;}
+
+        /* --- Modals --- */
+        .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 200; display: none; justify-content: center; align-items: center; padding: 20px; }
+        .payment-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 200; display: none; flex-direction: column; padding: 20px; color: white; overflow-y: auto; }
+        .payment-modal.bkash-modal { background: #e2136e; }
+        .payment-modal.nagad-modal { background: #f58220; }
+        .payment-modal.rocket-modal { background: #8a2be2; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .close-btn { font-size: 2rem; background: none; border: none; color: white; cursor: pointer; }
+        .modal-content { text-align: center; }
+        .modal-content h3 { font-size: 1.3rem; margin-bottom: 20px; }
+        .modal-input { width: 100%; padding: 15px; border-radius: 10px; border: 1px solid white; background: rgba(255,255,255,0.2); color: white; font-size: 1rem; margin-bottom: 20px; text-align: center; }
+        .modal-instructions { text-align: left; margin: 20px 0; font-size: 0.9rem; list-style-position: inside; }
+        .modal-instructions li { margin-bottom: 10px; }
+        .copy-group { display: flex; justify-content: center; margin: 15px 0; }
+        .copy-group .number { padding: 10px 20px; background: rgba(0,0,0,0.2); border-radius: 8px 0 0 8px; }
+        .copy-group .copy-btn { padding: 10px 20px; background: white; color: black; border: none; border-radius: 0 8px 8px 0; cursor: pointer; font-weight: 600; }
+        .modal-confirm-btn { width: 100%; padding: 15px; background: white; color: black; border: none; border-radius: 12px; font-size: 1.1rem; cursor: pointer; margin-top: 20px; }
+        .modal-content-box { background: white; color: var(--text-dark); padding: 25px; border-radius: 15px; width: 100%; max-width: 400px; max-height: 90vh; overflow-y: auto;}
+        .modal-content-box h3 { text-align: center; margin-bottom: 20px; }
+        .modal-content-box .form-group label { display: block; text-align: left; margin-bottom: 5px; font-weight: 500; }
+        .modal-content-box .form-group input, .modal-content-box .form-group select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; margin-bottom: 15px; }
+        .modal-actions { display: flex; gap: 10px; margin-top: 20px; }
+        .modal-actions button { flex: 1; padding: 12px; border: none; border-radius: 8px; cursor: pointer; font-weight: 500; }
+        .modal-submit-btn { background: var(--primary-purple); color: white; }
+        .modal-close-btn { background: #ccc; }
+    </style>
+</head>
+<body>
+    <div id="auth-wrapper" class="auth-wrapper"></div>
+    <div id="dashboard-container" class="page-container"></div>
+    <div id="facebook-sell-container" class="page-container"></div>
+    <div id="refer-page-container" class="page-container"></div>
+    <div id="support-page-container" class="page-container"></div>
+    <div id="profile-page-container" class="page-container"></div>
+    
+    <div id="bkash-modal" class="payment-modal bkash-modal"></div>
+    <div id="nagad-modal" class="payment-modal nagad-modal"></div>
+    <div id="rocket-modal" class="payment-modal rocket-modal"></div>
+    <div id="withdraw-modal" class="modal"></div>
+    <div id="sell-history-modal" class="modal"></div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-firestore.js"></script>
+
+    <script>
+        // --- Firebase Configuration ---
+        const firebaseConfig = {
+            apiKey: "AIzaSyBOmFgrSE8FeJ1FeiOEKQeePl_X5qkOZ7w",
+            authDomain: "tournament-app-c08d5.firebaseapp.com",
+            databaseURL: "https://tournament-app-c08d5-default-rtdb.firebaseio.com",
+            projectId: "tournament-app-c08d5",
+            storageBucket: "tournament-app-c08d5.appspot.com",
+            messagingSenderId: "655362389707",
+            appId: "1:655362389707:web:42afc0f7a02e1c9dee4d4e",
+            measurementId: "G-V1XQ7KQXMQ"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        // --- DOM Elements ---
+        const authWrapper = document.getElementById('auth-wrapper');
+        const dashboardContainer = document.getElementById('dashboard-container');
+        const facebookSellContainer = document.getElementById('facebook-sell-container');
+        const referPageContainer = document.getElementById('refer-page-container');
+        const supportPageContainer = document.getElementById('support-page-container');
+        const profilePageContainer = document.getElementById('profile-page-container');
+        const allPages = [authWrapper, dashboardContainer, facebookSellContainer, referPageContainer, supportPageContainer, profilePageContainer];
+
+        // --- Helper Functions ---
+        function copyToClipboard(text, message = 'Copied!') {
+            navigator.clipboard.writeText(text).then(() => {
+                alert(message);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+                alert('Failed to copy text.');
+            });
+        }
+
+        // --- Page Navigation ---
+        function showPage(pageId) {
+            allPages.forEach(page => page.style.display = 'none');
+            const pageToShow = document.getElementById(pageId);
+            pageToShow.style.display = (pageId === 'auth-wrapper') ? 'flex' : 'block';
+            if (pageId !== 'auth-wrapper') {
+                renderBottomNav(pageId);
+            }
+        }
+        
+        // --- Main Auth Logic ---
+        auth.onAuthStateChanged(user => {
+            if (user) {
+                const userDocRef = db.collection('users').doc(user.uid);
+                userDocRef.onSnapshot(doc => {
+                    if (doc.exists) {
+                        const isFirstLoad = dashboardContainer.innerHTML === "";
+                        const userData = doc.data();
+                        
+                        renderDashboard(userData);
+                        renderFacebookSellPage(userData);
+                        renderReferPage(userData);
+                        renderSupportPage();
+                        renderProfilePage(userData);
+                        
+                        if (isFirstLoad) {
+                             showPage('dashboard-container');
+                        }
+                    }
+                }, err => console.error("Error listening to user data:", err));
+            } else {
+                showPage('auth-wrapper');
+                renderAuth();
+            }
+        });
+        
+        // --- Render Functions (To build the pages) ---
+        function renderAuth() {
+            authWrapper.innerHTML = `<div class="form-container" id="login-container"> <div class="logo-container"><img src="https://i.ibb.co/6yT4R0N/royal-king-logo.png" alt="Logo"></div> <h2>Log In</h2> <form id="login-form"><div class="input-group"><input type="email" id="login-email" placeholder="Enter Your Email" required></div><div class="input-group"><input type="password" id="login-password" placeholder="Enter Your Password" required></div><button type="submit" class="submit-btn">Log In Account</button></form> <p class="switch-form-text">New User? <a id="show-register">Create New Account</a></p></div> <div class="form-container" id="register-container" style="display: none;"> <div class="logo-container"><img src="https://i.ibb.co/6yT4R0N/royal-king-logo.png" alt="Logo"></div> <h2>Register Account</h2> <form id="register-form"><div class="input-group"><input type="text" id="register-referral" placeholder="Referral ID (Optional)"></div><div class="input-group"><input type="text" id="register-name" placeholder="Your Full Name" required></div><div class="input-group"><input type="email" id="register-email" placeholder="Enter Your Email" required></div><div class="input-group"><input type="password" id="register-password" placeholder="Enter Your Password" required></div><div class="input-group"><input type="password" id="register-confirm-password" placeholder="Confirm Password" required></div><button type="submit" class="submit-btn">Submit Register</button></form> <p class="switch-form-text">Already Have An Account? <a id="show-login">Log In</a></p></div>`;
+            initializeAuthListeners();
+        }
+
+        function renderDashboard(userData) {
+            dashboardContainer.innerHTML = `<nav class="top-nav"><i class="fas fa-bars"></i><span class="title">HOME</span><span></span></nav><main class="main-content"><div class="card activation-card" id="activation-card"><h3>⚠️ অ্যাকাউন্ট অ্যাক্টিভ নয়</h3><p>সাইটের সকল ফিচার ব্যবহারের জন্য প্রথমে অ্যাকাউন্ট অ্যাক্টিভ করুন।</p><button class="activate-btn" id="activate-btn">অ্যাকাউন্ট একটিভ করুন</button><div class="payment-methods" id="payment-methods"><button class="payment-btn bkash" data-method="bkash">bKash</button><button class="payment-btn nagad" data-method="nagad">Nagad</button><button class="payment-btn rocket" data-method="rocket">Rocket</button></div></div><div class="project-card" id="facebook-sell-btn"><i class="fab fa-facebook" style="margin-right: 15px;"></i> FACEBOOK SELL</div></main>`;
+            initializeDashboardListeners(userData);
+        }
+
+        async function renderFacebookSellPage(userData) {
+            try {
+                const settingsDoc = await db.collection('settings').doc('config').get();
+                const settings = settingsDoc.exists ? settingsDoc.data() : {};
+                const password = settings.fb_sell_password || 'N/A';
+                const price = settings.fb_sell_price || 0;
+
+                facebookSellContainer.innerHTML = `
+                    <div class="sell-form-container">
+                        <h2 class="sell-form-header"><i class="fab fa-facebook"></i> Facebook Sell</h2>
+                        <div class="info-box">
+                            <div class="label">আজকের পাসওয়ার্ড:</div>
+                            <div class="value-container">
+                                <span class="value" id="fb-sell-password-display">${password}</span>
+                                <button class="copy-btn-small" id="copy-fb-password-btn">কপি</button>
+                            </div>
+                        </div>
+                        <div class="info-box">
+                            <div class="label">আজকের প্রাইস:</div>
+                            <div class="price-value">${price.toFixed(2)} টাকা</div>
+                        </div>
+                        <form id="facebook-sell-form">
+                            <div class="sell-input-group">
+                                <i class="input-icon fas fa-id-card"></i>
+                                <input type="text" id="fb-uid" placeholder="Enter 30+ fb Uid" required>
+                            </div>
+                            <div class="sell-input-group">
+                                <i class="input-icon fas fa-key"></i>
+                                <input type="text" id="fb-password" placeholder="Enter Password" required>
+                            </div>
+                            <div class="sell-input-group">
+                                <i class="input-icon fas fa-shield-alt"></i>
+                                <input type="text" id="fb-2fa" placeholder="Enter 2 FA password" required>
+                            </div>
+                            <div class="sell-input-group">
+                                <i class="input-icon fas fa-envelope"></i>
+                                <input type="email" id="fb-webmail" placeholder="Enter Your Web mail.com" required>
+                            </div>
+                            <button type="submit" class="sell-submit-btn">
+                                <i class="fas fa-check-circle"></i> জমা দিন
+                            </button>
+                        </form>
+                        <a href="#" class="sell-history-btn" id="show-sell-history-btn">
+                           <i class="fas fa-history"></i> Sell History
+                        </a>
+                    </div>`;
+                initializeFacebookSellListeners(userData, price);
+            } catch (error) {
+                console.error("Error fetching sell settings:", error);
+                facebookSellContainer.innerHTML = `<p style="text-align:center; color:white;">Could not load form. Please try again later.</p>`;
+            }
+        }
+
+        function renderReferPage(userData) {
+            const user = auth.currentUser;
+            const referralLink = `${window.location.origin}${window.location.pathname}?ref=${user.uid}`;
+            const referralBonus = 20;
+            referPageContainer.innerHTML = `<nav class="top-nav"><span class="title">My Referrals</span></nav><main class="main-content"><div class="card refer-link-card"><p>আপনার রেফারেল লিংক</p><input type="text" value="${referralLink}" id="referral-link-input" readonly><button id="copy-ref-link-btn">লিংক কপি করুন</button></div><div class="card"><h3>ℹ️ রেফারেল বোনাস সিস্টেম</h3><p>আপনার লিঙ্কে কেউ অ্যাকাউন্ট খুলে অ্যাক্টিভ করলেই আপনি <strong>${referralBonus} টাকা</strong> বোনাস পাবেন।</p></div><div class="card"><h3>📈 আপনার পরিসংখ্যান</h3><div class="stats-grid"><div class="stat-item"><h4>${userData.referralCount || 0}</h4><p>মোট রেফার</p></div><div class="stat-item"><h4>৳${(userData.referralBonusEarned || 0).toFixed(2)}</h4><p>মোট আয়</p></div></div></div><div class="card"><h3>📜 রেফারেল হিস্টোরি</h3><div id="referral-history-list">Loading history...</div></div></main>`;
+            initializeReferPageListeners();
+        }
+
+        function renderSupportPage() {
+            supportPageContainer.innerHTML = `
+                <nav class="top-nav"><span class="title">📞 হেল্পলাইন সাপোর্ট</span></nav>
+                <main class="main-content">
+                    <div class="card support-card">
+                        <div class="support-icon"><i class="fab fa-telegram"></i></div>
+                        <h4>TELEGRAM OWNER</h4>
+                        <a href="https://t.me/Onlyfahimxd" target="_blank" class="support-btn">Send Message</a>
+                    </div>
+                    <div class="card support-card">
+                        <div class="support-icon"><i class="fab fa-telegram"></i></div>
+                        <h4>TELEGRAM ADMIN</h4>
+                        <a href="https://t.me/munnakhan298" target="_blank" class="support-btn">Send Message</a>
+                    </div>
+                    <div class="card support-card">
+                        <div class="support-icon"><i class="fab fa-telegram"></i></div>
+                        <h4>OFFICIAL CHANNEL</h4>
+                        <a href="https://t.me/fayem2008" target="_blank" class="support-btn">Join Now</a>
+                    </div>
+                </main>
+            `;
+        }
+
+        function renderProfilePage(userData) {
+            profilePageContainer.innerHTML = `<nav class="top-nav"><span class="title">My Profile</span></nav><main class="main-content"><div class="card profile-info-card"><div class="user-icon"><i class="fas fa-user-circle"></i></div><h3>${userData.fullName || 'User'}</h3><p>${userData.email}</p><p>Current Balance:</p><h2 class="balance">৳${(userData.balance || 0).toFixed(2)}</h2></div><div class="profile-actions"><button class="action-btn withdraw-btn" id="show-withdraw-modal-btn">WITHDRAW</button><button class="action-btn history-btn" id="toggle-history-btn">WITHDRAW HISTORY</button></div><div class="card" id="withdraw-history-card" style="display:none;"><h3>📜 উইথড্র হিস্টোরি</h3><div id="withdraw-history-list">Loading...</div></div><button class="logout-btn" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button></main>`;
+            initializeProfileListeners(userData);
+        }
+        
+        function renderBottomNav(activePageId) {
+            const navHTML = `<div class="nav-item" data-page="dashboard-container"><i class="fas fa-home"></i><span>Home</span></div><div class="nav-item" data-page="refer-page-container"><i class="fas fa-users"></i><span>My Refer</span></div><div class="nav-item" data-page="support-page-container"><i class="fas fa-headset"></i><span>Support</span></div><div class="nav-item" data-page="profile-page-container"><i class="fas fa-user-circle"></i><span>My Profile</span></div>`;
+            const bottomNav = document.createElement('nav');
+            bottomNav.className = 'bottom-nav';
+            bottomNav.innerHTML = navHTML;
+            
+            const currentPage = document.getElementById(activePageId);
+            const existingNav = currentPage.querySelector('.bottom-nav');
+            if (existingNav) existingNav.remove();
+
+            if (currentPage) {
+                currentPage.appendChild(bottomNav);
+                initializeBottomNavListeners();
+            }
+        }
+
+        // --- Event Listener Initializers ---
+        function initializeAuthListeners() {
+             const loginContainer = document.getElementById('login-container');
+            const registerContainer = document.getElementById('register-container');
+            document.getElementById('show-register').addEventListener('click', () => { loginContainer.style.display = 'none'; registerContainer.style.display = 'block'; });
+            document.getElementById('show-login').addEventListener('click', () => { registerContainer.style.display = 'none'; loginContainer.style.display = 'block'; });
+            
+            document.getElementById('register-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const fullName = document.getElementById('register-name').value;
+                const email = document.getElementById('register-email').value;
+                const password = document.getElementById('register-password').value;
+                if (password !== document.getElementById('register-confirm-password').value) return alert("Passwords do not match.");
+                
+                const urlParams = new URLSearchParams(window.location.search);
+                const referrerId = urlParams.get('ref');
+
+                auth.createUserWithEmailAndPassword(email, password)
+                    .then(cred => {
+                        const newUser = {
+                            fullName: fullName, email: email, is_active: false, balance: 0,
+                            referralCount: 0, referralBonusEarned: 0,
+                            registrationDate: firebase.firestore.FieldValue.serverTimestamp()
+                        };
+                        if (referrerId) newUser.referredBy = referrerId;
+                        return db.collection('users').doc(cred.user.uid).set(newUser);
+                    }).then(() => {
+                        alert("✅ Registration Successful! Please log in.");
+                        document.getElementById('register-form').reset();
+                        document.getElementById('show-login').click();
+                    }).catch(err => alert("Registration Error: " + err.message));
+            });
+
+            document.getElementById('login-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                auth.signInWithEmailAndPassword(document.getElementById('login-email').value, document.getElementById('login-password').value)
+                   .catch(err => alert("Login Error: " + err.message));
+            });
+        }
+
+        function initializeDashboardListeners(userData) {
+            const activationCard = document.getElementById('activation-card');
+            const facebookSellBtn = document.getElementById('facebook-sell-btn');
+            const activateBtn = document.getElementById('activate-btn');
+            const paymentMethodsDiv = document.getElementById('payment-methods');
+            
+            if (userData.is_active) {
+                if(activationCard) activationCard.style.display = 'none';
+                facebookSellBtn.classList.remove('disabled');
+                 facebookSellBtn.addEventListener('click', () => showPage('facebook-sell-container'));
+            } else {
+                if(activationCard) activationCard.style.display = 'block';
+                facebookSellBtn.classList.add('disabled');
+                facebookSellBtn.addEventListener('click', () => alert("Please activate your account first to use this feature."));
+            }
+            
+            activateBtn.addEventListener('click', () => { paymentMethodsDiv.style.display = (paymentMethodsDiv.style.display === 'none') ? 'flex' : 'none'; });
+            paymentMethodsDiv.addEventListener('click', e => { if (e.target.classList.contains('payment-btn')) openPaymentModal(e.target.dataset.method); });
+        }
+        
+        function initializeFacebookSellListeners(userData, price) {
+            const form = document.getElementById('facebook-sell-form');
+            if (form) {
+                form.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const submitButton = e.target.querySelector('button[type="submit"]');
+                    submitButton.disabled = true;
+                    submitButton.textContent = 'Submitting...';
+
+                    const sellRequest = {
+                        userId: auth.currentUser.uid,
+                        fullName: userData.fullName,
+                        email: userData.email,
+                        fbUid: document.getElementById('fb-uid').value,
+                        fbPassword: document.getElementById('fb-password').value,
+                        twoFactor: document.getElementById('fb-2fa').value,
+                        webMail: document.getElementById('fb-webmail').value,
+                        priceAtSubmission: price,
+                        status: 'pending',
+                        timestamp: firebase.firestore.FieldValue.serverTimestamp()
+                    };
+
+                    try {
+                        await db.collection('sell_requests').add(sellRequest);
+                        alert('✅ আপনার আইডি সফলভাবে জমা দেওয়া হয়েছে।');
+                        form.reset();
+                    } catch (error) {
+                        console.error("Error submitting sell request: ", error);
+                        alert('❌ একটি সমস্যা হয়েছে। আবার চেষ্টা করুন।');
+                    } finally {
+                        submitButton.disabled = false;
+                        submitButton.innerHTML = '<i class="fas fa-check-circle"></i> জমা দিন';
+                    }
+                });
+            }
+
+            const copyBtn = document.getElementById('copy-fb-password-btn');
+            if(copyBtn) {
+                copyBtn.addEventListener('click', () => {
+                    const password = document.getElementById('fb-sell-password-display').textContent;
+                    copyToClipboard(password, 'Password copied!');
+                });
+            }
+
+            const historyBtn = document.getElementById('show-sell-history-btn');
+            if (historyBtn) {
+                historyBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    showSellHistoryModal();
+                });
+            }
+        }
+
+        function initializeReferPageListeners() {
+            const user = auth.currentUser;
+            document.getElementById('copy-ref-link-btn').addEventListener('click', () => {
+                const link = document.getElementById('referral-link-input').value;
+                copyToClipboard(link, 'Referral link copied!');
+            });
+
+            db.collection('users').where('referredBy', '==', user.uid).onSnapshot(snapshot => {
+                const historyList = document.getElementById('referral-history-list');
+                if(!historyList) return;
+                if(snapshot.empty) { historyList.innerHTML = '<p>You have not referred anyone yet.</p>'; return; }
+                let html = '';
+                snapshot.forEach(doc => {
+                    const referredUser = doc.data();
+                    html += `<div class="history-item"><span>${referredUser.fullName}</span><span>Status: ${referredUser.is_active ? '✅ Active' : '❌ Inactive'}</span></div>`;
+                });
+                historyList.innerHTML = html;
+            });
+        }
+
+        function initializeProfileListeners(userData) {
+             document.getElementById('logout-btn').addEventListener('click', () => auth.signOut());
+            document.getElementById('show-withdraw-modal-btn').addEventListener('click', showWithdrawModal);
+            
+            const historyCard = document.getElementById('withdraw-history-card');
+            const historyList = document.getElementById('withdraw-history-list');
+
+            document.getElementById('toggle-history-btn').addEventListener('click', () => {
+                const isHidden = historyCard.style.display === 'none';
+                if (isHidden) {
+                    historyCard.style.display = 'block';
+                    db.collection('withdraw_requests').where('userId', '==', auth.currentUser.uid)
+                      .orderBy('timestamp', 'desc')
+                      .onSnapshot(snapshot => {
+                        if (snapshot.empty) { historyList.innerHTML = '<p>No withdrawal history found.</p>'; return; }
+                        let html = '';
+                        snapshot.forEach(doc => {
+                            const req = doc.data();
+                            let statusClass = `status-${req.status}`;
+                            html += `<div class="history-item"><span>${req.method} - ৳${req.amount.toFixed(2)}</span><strong class="${statusClass}">${req.status.toUpperCase()}</strong></div>`;
+                        });
+                        historyList.innerHTML = html;
+                    });
+                } else {
+                    historyCard.style.display = 'none';
+                }
+            });
+        }
+
+        function initializeBottomNavListeners() {
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.addEventListener('click', (e) => {
+                    const pageId = e.currentTarget.dataset.page;
+                    if(pageId && document.getElementById(pageId)) {
+                        showPage(pageId);
+                    }
+                });
+            });
+        }
+        
+        // --- Modal Logic ---
+        async function openPaymentModal(method) {
+             try {
+                const settingsDoc = await db.collection('settings').doc('config').get();
+                if (!settingsDoc.exists) return alert("Error: Admin settings not found.");
+                
+                const settings = settingsDoc.data();
+                const amount = settings.activation_fee;
+                const number = settings[method + '_number'];
+
+                if (typeof amount === 'undefined' || typeof number === 'undefined') return alert(`Error: ${method} details not set by admin.`);
+                
+                const modalContainer = document.getElementById(method + '-modal');
+                let modalHTML = '';
+                if(method === 'bkash'){ modalHTML = `<div class="modal-header"><h2>Secure Payment - BKASH</h2><button class="close-btn">&times;</button></div><form class="modal-content"><h3>ট্রানজেকশন আইডি দিন</h3><input type="text" class="modal-input" placeholder="ট্রানজেকশন আইডি দিন" required><ul class="modal-instructions"><li>*247# ডায়াল করে আপনার BKASH মোবাইল মেন্যুতে যান অথবা BKASH অ্যাপে যান।</li><li>"Send Money"-এ ক্লিক করুন।</li><li>প্রাপক নম্বর হিসেবে এই নম্বরটি লিখুন:</li><div class="copy-group"><span class="number">${number}</span><button type="button" class="copy-btn">Copy</button></div><li>টাকার পরিমাণঃ <b>৳${amount.toFixed(2)}</b></li><li>এখন উপরের বক্সে আপনার Transaction ID দিন এবং নিচের Confirm বাটনে ক্লিক করুন।</li></ul><button type="submit" class="modal-confirm-btn">Confirm</button></form>`; }
+                else if(method === 'nagad'){ modalHTML = `<div class="modal-header"><h2>Nagad Payment</h2><button class="close-btn">&times;</button></div><form class="modal-content"><h3>ট্রানজেকশন আইডি দিন</h3><input type="text" class="modal-input" placeholder="ট্রানজেকশন আইডি দিন" required><ul class="modal-instructions"><li>*167# ডায়াল করে আপনার Nagad মোবাইল মেন্যুতে যান অথবা Nagad অ্যাপে যান।</li><li>"Send Money"-এ ক্লিক করুন।</li><li>প্রাপক নম্বর হিসেবে এই নম্বরটি লিখুন:</li><div class="copy-group"><span class="number">${number}</span><button type="button" class="copy-btn">Copy</button></div><li>টাকার পরিমাণঃ <b>৳${amount.toFixed(2)}</b></li><li>এখন উপরের বক্সে আপনার Transaction ID দিন এবং নিচের Confirm বাটনে ক্লিক করুন।</li></ul><button type="submit" class="modal-confirm-btn">Confirm</button></form>`; }
+                else { modalHTML = `<div class="modal-header"><h2>Rocket পেমেন্ট</h2><button class="close-btn">&times;</button></div><form class="modal-content"><h3>ট্রানজেকশন আইডি দিন</h3><input type="text" class="modal-input" placeholder="ট্রানজেকশন আইডি দিন" required><ul class="modal-instructions"><li>*322# ডায়াল করে রকেট অ্যাপে যান বা মেন্যুতে যান।</li><li>"Send Money" অপশন থেকে ক্লিক করুন।</li><li>প্রাপক নম্বর:</li><div class="copy-group"><span class="number">${number}</span><button type="button" class="copy-btn">Copy</button></div><li>টাকার পরিমাণঃ <b>৳${amount.toFixed(2)}</b></li><li>এখন উপরের বক্সে আপনার Transaction ID দিন এবং নিচের Confirm বাটনে ক্লিক করুন।</li></ul><button type="submit" class="modal-confirm-btn">Confirm</button></form>`; }
+                
+                modalContainer.innerHTML = modalHTML;
+                modalContainer.style.display = 'flex';
+                
+                addModalEventListeners(modalContainer, method);
+            } catch (error) {
+                console.error("Error fetching settings:", error);
+                alert("Could not load payment details.");
+            }
+        }
+
+        function addModalEventListeners(modal, method) {
+            modal.querySelector('.close-btn').addEventListener('click', () => modal.style.display = 'none');
+            modal.querySelector('.copy-btn').addEventListener('click', (e) => {
+                const numberToCopy = e.target.previousElementSibling.textContent;
+                copyToClipboard(numberToCopy, 'Number copied!');
+            });
+            modal.querySelector('form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const trxId = e.target.querySelector('.modal-input').value;
+                if(!trxId) return alert("Please enter Transaction ID.");
+                const user = auth.currentUser;
+                if(!user) return alert("Error: Not logged in.");
+                try {
+                    const userDoc = await db.collection('users').doc(user.uid).get();
+                    const userName = userDoc.exists && userDoc.data().fullName ? userDoc.data().fullName : "N/A";
+                    const userEmail = userDoc.exists && userDoc.data().email ? userDoc.data().email : user.email;
+                    await db.collection('activation_requests').add({
+                        userId: user.uid, fullName: userName, email: userEmail,
+                        paymentMethod: method, transactionId: trxId, status: 'pending',
+                        timestamp: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+                    alert('✅ Your activation request has been submitted!');
+                    modal.style.display = 'none';
+                } catch(error) {
+                    console.error("Error submitting request:", error);
+                    alert("Could not submit request. Please try again.");
+                }
+            });
+        }
+
+        function showWithdrawModal() {
+            const modal = document.getElementById('withdraw-modal');
+            modal.innerHTML = `<div class="modal-content-box"><h3>Withdraw Funds</h3><form id="withdraw-form"><div class="form-group"><label>Payment Method</label><select id="withdraw-method" required><option value="bKash">bKash</option><option value="Nagad">Nagad</option></select></div><div class="form-group"><label>Account Number</label><input type="text" id="withdraw-number" placeholder="Your account number" required></div><div class="form-group"><label>Amount (Minimum 50 Taka)</label><input type="number" id="withdraw-amount" placeholder="Enter amount" required></div><div class="modal-actions"><button type="button" class="modal-close-btn">Cancel</button><button type="submit" class="modal-submit-btn">Submit Request</button></div></form></div>`;
+            modal.style.display = 'flex';
+            modal.querySelector('.modal-close-btn').addEventListener('click', () => modal.style.display = 'none');
+            modal.querySelector('#withdraw-form').addEventListener('submit', handleWithdrawSubmit);
+        }
+
+        async function handleWithdrawSubmit(e) {
+            e.preventDefault();
+            const method = document.getElementById('withdraw-method').value;
+            const number = document.getElementById('withdraw-number').value;
+            const amount = parseFloat(document.getElementById('withdraw-amount').value);
+            const minWithdraw = 50;
+
+            if (amount < minWithdraw) return alert(`Minimum withdrawal amount is ${minWithdraw} Taka.`);
+            
+            const user = auth.currentUser;
+            const userRef = db.collection('users').doc(user.uid);
+            
+            try {
+                await db.runTransaction(async (transaction) => {
+                    const userDoc = await transaction.get(userRef);
+                    if (!userDoc.exists) throw "User not found!";
+                    
+                    const currentBalance = userDoc.data().balance || 0;
+                    if (currentBalance < amount) throw "Insufficient balance!";
+                    
+                    transaction.update(userRef, { balance: currentBalance - amount });
+                    
+                    const withdrawRef = db.collection('withdraw_requests').doc();
+                    transaction.set(withdrawRef, {
+                        userId: user.uid, fullName: userDoc.data().fullName, email: user.email,
+                        method: method, number: number, amount: amount,
+                        status: 'pending', timestamp: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+                });
+                
+                alert('আপনার Withdraw রিকুইস্ট গ্রহণ করা হয়েছে। কিছুক্ষণ পর আপনার পেমেন্ট সম্পন্ন করা হবে।');
+                document.getElementById('withdraw-modal').style.display = 'none';
+
+            } catch (error) {
+                alert("Error: " + error);
+            }
+        }
+
+        function showSellHistoryModal() {
+            const modal = document.getElementById('sell-history-modal');
+            modal.innerHTML = `<div class="modal-content-box"><h3>Sell History</h3><div id="sell-history-list">Loading...</div><div class="modal-actions"><button class="modal-close-btn">Close</button></div></div>`;
+            modal.style.display = 'flex';
+            modal.querySelector('.modal-close-btn').addEventListener('click', () => modal.style.display = 'none');
+
+            const historyList = document.getElementById('sell-history-list');
+            db.collection('sell_requests').where('userId', '==', auth.currentUser.uid)
+                .orderBy('timestamp', 'desc')
+                .onSnapshot(snapshot => {
+                    if (snapshot.empty) {
+                        historyList.innerHTML = '<p>No sell history found.</p>';
+                        return;
+                    }
+                    let html = '';
+                    snapshot.forEach(doc => {
+                        const req = doc.data();
+                        let statusText, statusClass;
+                        switch (req.status) {
+                            case 'approved':
+                                statusText = 'ACCOUNT ACCEPT ✅';
+                                statusClass = 'status-accept';
+                                break;
+                            case 'rejected':
+                                statusText = '❌ NOT ACCEPT';
+                                statusClass = 'status-not-accept';
+                                break;
+                            default:
+                                statusText = 'Pending ⏳';
+                                statusClass = 'status-pending';
+                        }
+                        const submissionDate = req.timestamp ? new Date(req.timestamp.seconds * 1000).toLocaleDateString("en-GB") : 'N/A';
+                        html += `<div class="history-item">
+                                    <div>
+                                        <span><b>UID:</b> ${req.fbUid}</span><br>
+                                        <small>${submissionDate}</small>
+                                    </div>
+                                    <strong class="${statusClass}">${statusText}</strong>
+                                 </div>`;
+                    });
+                    historyList.innerHTML = html;
+                }, err => {
+                    console.error("Error fetching sell history: ", err);
+                    historyList.innerHTML = '<p>Could not load history.</p>';
+                });
+        }
+
+    </script>
+</body>
+</html>
